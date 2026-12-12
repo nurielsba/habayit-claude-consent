@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://gndkhwehcdcfilkfypur.supabase.co; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>חיבור Claude</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>חיבור Claude לבית שלנו</h1>
+
+    <section id="step-signin" hidden>
+      <p class="lead">התחברו עם חשבון <strong>Claude</strong> (לא עם החשבון האישי שלכם).</p>
+      <form id="signin-form" novalidate>
+        <label>אימייל של חשבון Claude
+          <input id="email" type="email" autocomplete="username" dir="ltr" required>
+        </label>
+        <label>סיסמה
+          <input id="password" type="password" autocomplete="current-password" dir="ltr" required>
+        </label>
+        <button id="signin-btn" type="submit">התחברות</button>
+      </form>
+    </section>
+
+    <section id="step-consent" hidden>
+      <p class="lead">האפליקציה <strong id="client-name"></strong> מבקשת גישה לעוזר של הבית.</p>
+      <dl>
+        <dt>תחזור אל</dt><dd id="redirect-uri" dir="ltr"></dd>
+      </dl>
+      <p class="note">הגישה מוגבלת לכלים של העוזר בלבד, ופועלת רק כשהמתג "Claude מחובר" באפליקציה דלוק.</p>
+      <div class="actions">
+        <button id="approve-btn" type="button">אישור</button>
+        <button id="deny-btn" type="button" class="secondary">דחייה</button>
+      </div>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="../../assets/supabase-2.116.0.js"></script>
+  <script src="../../assets/consent.js"></script>
+</body>
+</html>
